@@ -1,0 +1,107 @@
+{
+  "project": "AtmosIQ \u2014 Weather & Rainfall Intelligence",
+  "task": "Binary classification of rain vs no rain from weather conditions",
+  "dataset_rows": 2500,
+  "dataset_columns": [
+    "Temperature",
+    "Humidity",
+    "Wind_Speed",
+    "Cloud_Cover",
+    "Pressure",
+    "Rain"
+  ],
+  "features": [
+    "Temperature",
+    "Humidity",
+    "Wind_Speed",
+    "Cloud_Cover",
+    "Pressure"
+  ],
+  "target": "Rain",
+  "class_mapping": {
+    "no rain": 0,
+    "rain": 1
+  },
+  "target_counts": {
+    "no rain": 2186,
+    "rain": 314
+  },
+  "train_rows": 2000,
+  "test_rows": 500,
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42
+  },
+  "cross_validation": {
+    "folds": 5,
+    "scoring": "f1_rain",
+    "best_score": 0.998019801980198
+  },
+  "best_params": {
+    "class_weight": "balanced",
+    "max_depth": null,
+    "max_features": null,
+    "min_samples_leaf": 1,
+    "n_estimators": 100
+  },
+  "metrics_holdout": {
+    "accuracy": 0.998,
+    "precision_rain": 0.984375,
+    "recall_rain": 1.0,
+    "f1_rain": 0.9921259842519685,
+    "roc_auc": 1.0,
+    "pr_auc_average_precision": 1.0
+  },
+  "confusion_matrix_rows_actual_cols_predicted_order_0_no_rain_1_rain": [
+    [
+      436,
+      1
+    ],
+    [
+      0,
+      63
+    ]
+  ],
+  "feature_importance_impurity": {
+    "Humidity": 0.519582126248478,
+    "Cloud_Cover": 0.3127719830701029,
+    "Temperature": 0.16764589068141547,
+    "Pressure": 1.9464760146748907e-15,
+    "Wind_Speed": 1.692610226247643e-15
+  },
+  "feature_ranges_observed": {
+    "Temperature": {
+      "min": 10.001842485827652,
+      "max": 34.99521445292413
+    },
+    "Humidity": {
+      "min": 30.005071474694454,
+      "max": 99.99748129798218
+    },
+    "Wind_Speed": {
+      "min": 0.0098192760008686,
+      "max": 19.9991322551545
+    },
+    "Cloud_Cover": {
+      "min": 0.0150381080855521,
+      "max": 99.99779517807228
+    },
+    "Pressure": {
+      "min": 980.0144863937444,
+      "max": 1049.985593365048
+    }
+  },
+  "versions": {
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "joblib": "1.6.0"
+  },
+  "notes": [
+    "Dataset has no dates, forecast horizon, or location.",
+    "Held-out results describe this dataset only.",
+    "Predicted probabilities are not calibrated."
+  ]
+}

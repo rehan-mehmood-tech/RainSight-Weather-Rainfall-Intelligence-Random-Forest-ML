@@ -1,0 +1,11 @@
+{
+  "title": "RainSight — Weather & Rainfall Intelligence",
+  "description": "Explore historical weather data, compare conditions, and model rainfall predictions with clear analytics and insights for weather data learners and analysts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
