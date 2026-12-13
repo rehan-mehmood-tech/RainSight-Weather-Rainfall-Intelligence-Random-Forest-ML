@@ -329,7 +329,6 @@ if (embedded) {
     if (event.data?.type !== "streamlit:render") return;
     if (!ready) {
       ready = true;
-      sendToHost("streamlit:setFrameHeight", { height: window.innerHeight });
     }
     const response: unknown = event.data.args?.response;
     if (active && record(response) && response.id === active.message.id) {

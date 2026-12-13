@@ -25,6 +25,7 @@ st.html("""
     max-width: none; padding: 0; width: 100%; margin: 0;
 }
 iframe[title$=".rainsight"] {
+    position: fixed; inset: 0; z-index: 10;
     display: block; width: 100%; height: 100vh !important; height: 100dvh !important;
     border: 0; background: #f5eedc;
 }

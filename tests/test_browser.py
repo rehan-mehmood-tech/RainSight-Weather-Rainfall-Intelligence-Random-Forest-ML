@@ -178,7 +178,7 @@ def capture(page, name):
 
 
 def test_dashboard_predictor_and_gauges(page, urls):
-    page.goto(urls["vite"])
+    page.goto(urls["vite"], wait_until="domcontentloaded")
     expect(page).to_have_title(re.compile("RainSight"))
     expect(page.get_by_text("99.80%", exact=True)).to_be_visible()
     expect(page.get_by_text("2,186", exact=True)).to_be_visible()
@@ -428,6 +428,47 @@ def test_streamlit_bridge_and_scrolling(page, urls, width):
     navigate(view, "Rainfall Predictor", mobile=width <= 820)
     expect(humidity).to_have_value("95")
     assert browser_api_requests == []
+
+
+@pytest.mark.parametrize(
+    ("width", "height"),
+    [(width, 680) for width in (320, 375, 390, 430, 768, 1024, 1366, 1440, 1920)]
+    + [(1152, 544), (960, 453)],
+)
+def test_streamlit_workspace_scrollport(page, urls, width, height):
+    # The last two viewports reproduce the CSS space at 125% and 150% on 1440×680.
+    page.set_viewport_size({"width": width, "height": height})
+    page.goto(urls["host"])
+    view = page.frame_locator('iframe[title$=".rainsight"]')
+    expect(view.get_by_text("99.80%", exact=True)).to_be_visible()
+    workspace = view.get_by_role("main")
+    workspace.hover(position={"x": 25, "y": 160})
+    page.mouse.wheel(0, 580)
+    view.locator("main").evaluate(
+        "(node) => new Promise((resolve, reject) => {"
+        "const expire = setTimeout(() => reject(Error('Wheel did not scroll main')), 2500);"
+        "const check = () => node.scrollTop > 0 ? (clearTimeout(expire), resolve()) : requestAnimationFrame(check);"
+        "check(); })"
+    )
+    for name in HEADINGS:
+        navigate(view, name, mobile=width <= 820)
+        if name == "Weather Analytics":
+            expect(view.get_by_text("Showing 2,500 observations")).to_be_visible()
+        if name == "Model Intelligence":
+            expect(view.get_by_text(re.compile("^100 trees"))).to_be_visible()
+        assert workspace.evaluate("(node) => node.scrollTop === 0")
+        workspace.focus()
+        page.keyboard.press("End")
+        expect(view.locator("footer")).to_be_in_viewport()
+        assert workspace.evaluate(
+            "(node) => node.scrollWidth <= node.clientWidth + 1 && window.scrollY === 0"
+        )
+        if width in (390, 1440) and os.getenv("RAIN_SCROLL_SCREENSHOTS") == "1":
+            output = ROOT / "test-results"
+            output.mkdir(exist_ok=True)
+            page.screenshot(
+                path=output / f"{width}-{name.lower().replace(' ', '-')}.png"
+            )
 
 
 def test_streamlit_request_ids_and_session_isolation(page, browser, urls):

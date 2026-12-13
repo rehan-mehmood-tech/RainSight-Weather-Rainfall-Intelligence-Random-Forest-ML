@@ -77,7 +77,8 @@ export default function App() {
   function go(next: Page) {
     setPage(next);
     setSidebarOpen(false);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const scrollport = document.querySelector("html[data-streamlit] main");
+    (scrollport ?? window).scrollTo({ top: 0, behavior: "instant" });
     if (sidebarOpen) requestAnimationFrame(() => menu.current?.focus());
   }
 
@@ -144,7 +145,7 @@ export default function App() {
       {sidebarOpen && (
         <button className="scrim" tabIndex={-1} aria-label="Close menu" onClick={closeMenu} />
       )}
-      <main inert={sidebarOpen}>
+      <main inert={sidebarOpen} tabIndex={0} aria-label="RainSight workspace">
         <div className="mobile-bar">
           <button
             ref={menu}
